@@ -1,0 +1,45 @@
+#ifndef FAIRY_PROJECT_TYPES_IDL
+#define FAIRY_PROJECT_TYPES_IDL
+
+#include "BasicDataType.idl"
+
+module FairyProject
+{
+  // 妖精1体分の情報
+  struct FairyInfo
+  {
+    long x;           // x座標（pixel）
+    long y;           // y座標（pixel）
+    long id;          // 個体ID
+    boolean captured; // 捕獲状態 true=捕獲済み, false=未捕獲
+  };
+
+  // 複数体の妖精情報
+  typedef sequence<FairyInfo> FairyInfoSeq;
+
+  // 時刻情報付きの妖精データ
+  struct TimedFairyData
+  {
+    RTC::Time tm;
+    FairyInfoSeq data;
+  };
+
+  // コップ1個分の位置情報
+  struct CupInfo
+  {
+    long x; // x座標（pixel）
+    long y; // y座標（pixel）
+  };
+
+  // 複数個のコップ位置情報
+  typedef sequence<CupInfo> CupInfoSeq;
+
+  // 時刻情報付きのコップ位置データ
+  struct TimedCupPosition
+  {
+    RTC::Time tm;
+    CupInfoSeq data;
+  };
+};
+
+#endif // FAIRY_PROJECT_TYPES_IDL
