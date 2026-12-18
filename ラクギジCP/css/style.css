@@ -1123,7 +1123,7 @@ a {
 
 /* 左右の白いカード */
 .case-side-card {
-  flex: 0 0 clamp(2000px, 10vw, 200px);
+  flex: 0 0 clamp(200px, 20vw, 300px);
   height: clamp(300px, 20vw, 400px);
 }
 
